@@ -1,22 +1,52 @@
+---
+import "../styles/global.css";
+import RoulettePlate from "../components/RoulettePlate";
+import { getRestaurants, verifyMonth } from "../lib/notion";
+import ForkLogo from "../components/ForkLogo";
+import KnifeLogo from "../components/KnifeLogo";
+import { undefined } from "astro:schema";
+import CardRestaurant from "../components/CardRestaurant.astro";
+const oReturn = await verifyMonth();
+const restaurants = await getRestaurants();
+const oRest = oReturn.length > 0 ? oReturn[0] : undefined;
+// const restaurantes = [
+//   { id: 1, name: "Rest 1" },
+//   { id: 2, name: "Rest 2" },
+//   { id: 3, name: "Rest 3" },
+//   { id: 4, name: "Rest 4" },
+//   { id: 5, name: "Rest 5" },
+//   { id: 6, name: "Rest 6" },
+//   { id: 7, name: "Rest 7" },
+//   { id: 8, name: "Rest 8" },
+//   { id: 9, name: "Rest 9" },
+// ];
+const sMonth = new Date().toLocaleString("es-ES", { month: "long" }).toLocaleUpperCase() || "";
+---
+
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Cometelo</title>
+  </head>
+  <body class="relative bg-[#344E41] font-sans h-screen">
+    <h1 class="text-4xl italic font-light text-[#DAD7CD] pt-5 ml-4">Cometelo</h1>
+    <div class="flex justify-center content-between items-center">
+      <!-- <ForkLogo /> -->
+      {oRest && <CardRestaurant name={oRest.name} link={oRest.localization} month={sMonth} />}
+      {!oRest && <RoulettePlate client:load restaurants={restaurants} month={sMonth} />}
+      <!-- <KnifeLogo /> -->
+    </div>
+  </body>
 </html>
 
 <style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
+  html,
+  body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+  }
 </style>

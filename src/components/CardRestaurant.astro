@@ -1,0 +1,11 @@
+---
+import astroLogo from "../assets/astro.svg";
+import background from "../assets/background.svg";
+const { month, name, link } = Astro.props;
+---
+
+<div class="bg-[#588157] w-1/4 h-4/15 z-10 rounded-2xl flex flex-col items-center mt-10">
+  <p class="text-[#DAD7CD] font-semibold">Resturante para {month}</p>
+  <p class="p-10 text-3xl text-[#DAD7CD] font-bold italic">{name}</p>
+  <a href={link} target="_blank" class="bg-amber-100 rounded-2xl hover:bg-amber-300 px-2 font-light mb-3">Maps</a>
+</div>
