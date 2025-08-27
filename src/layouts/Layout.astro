@@ -2,9 +2,6 @@
 import "../styles/global.css";
 import RoulettePlate from "../components/RoulettePlate";
 import { getRestaurants, verifyMonth } from "../lib/notion";
-import ForkLogo from "../components/ForkLogo";
-import KnifeLogo from "../components/KnifeLogo";
-import { undefined } from "astro:schema";
 import CardRestaurant from "../components/CardRestaurant.astro";
 const oReturn = await verifyMonth();
 const restaurants = await getRestaurants();
